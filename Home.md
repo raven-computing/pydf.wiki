@@ -225,12 +225,12 @@ print(df)
 # 0| Bill  34 True  a
 # 1| Bob   36 False z
 # 2| Mark  25 True  z
-# 3| Hans  31 False z
+# 3| Sofia 31 True  z
 # 4| Paul  29 True  a
 # 5| Simon 21 False z
 ```
 
-As you can see, all matched entries have been replaced by the specified value. But just like with the standard *[replace()](https://www.raven-computing.com/docs/dataframe/?language=python#sec-value-replacement)* method, you can also specify the replacement value as a lambda or normal function:
+As you can see, all matched entries inside the *'D'* column have been replaced by the specified value. But just like with the standard *[replace()](https://www.raven-computing.com/docs/dataframe/?language=python#sec-value-replacement)* method, you can also specify the replacement value as a lambda or normal function:
 
 ```python
 print(df)
@@ -249,10 +249,13 @@ print(df)
 # 0| Bill  34 True  a
 # 1| Bob   36 False k
 # 2| Mark  25 True  z
-# 3| Hans  31 False k
+# 3| Sofia 31 True  z
 # 4| Paul  29 True  a
 # 5| Simon 21 False k
 ```
+
+The above code changes the *'b'* and *'c'* values inside the *'D'* column to a *'z'* if the corresponding boolean value in the *'C'*
+column (at the same row index) is True, otherwise it changes it to a *'k'* character.
 
 Please note that the case where the replacement argument is a DataFrame like in the *[replace()](https://www.raven-computing.com/docs/dataframe/?language=python#sec-value-replacement)* method is not implemented by the \[\]-operator.
 
